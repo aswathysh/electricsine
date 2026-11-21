@@ -7,16 +7,30 @@ import { blue, green, red } from "@mui/material/colors";
 import { Button, FormControlLabel, Radio, RadioGroup } from '@mui/material';
 import { QuestionButtonFooter } from '../exam/QuestionButtonFooter';
 import StyledGreyButton from '@/styles/ButtonStyles';
+import { useFullscreen } from '../sharables/useFullscreen';
+import { FullscreenToggleButton } from '../sharables/FullscreenToggleButton';
+import '../sharables/QuestionFullscreen.css';
 export const DemoPracticeMain = () => {
+    const { fullscreenRef, isFullscreen, toggleFullscreen } = useFullscreen();
+
     return (
-        <div>
-            <Grid className="ims-src-components-demoPractice-DemoPracticeMain-js-0001"
-                item
-                size={{ xs: 12, md: 12, lg: 12, sm: 12 }}
+        <div
+            ref={fullscreenRef}
+            className="question-fullscreen-shell demo-practice-fullscreen"
+        >
+            <FullscreenToggleButton
+                isFullscreen={isFullscreen}
+                onClick={toggleFullscreen}
+                className="practice-fullscreen-button"
+            />
+            <div className="question-fullscreen-content">
+                <Grid className="ims-src-components-demoPractice-DemoPracticeMain-js-0001"
+                    item
+                    size={{ xs: 12, md: 12, lg: 12, sm: 12 }}
 
 
-            >
-                <Grid contaniner>
+                >
+                    <Grid contaniner>
                     <Grid item size={{ xs: 12, md: 6, lg: 6, sm: 12 }}>
                         <div className="top_container">
                             <div className="background_border">
@@ -140,8 +154,9 @@ export const DemoPracticeMain = () => {
                         </Button>
                     </Grid>
 
+                    </Grid>
                 </Grid>
-            </Grid>
+            </div>
         </div >
     )
 }

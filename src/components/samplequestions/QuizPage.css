@@ -23,6 +23,12 @@
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
+.qz-fullscreen-button {
+  width: 36px;
+  height: 36px;
+  border-color: #dbeafe;
+}
+
 .qz-main {
   flex: 1;
   display: flex;
@@ -87,7 +93,7 @@
 }
 
 .qz-card {
-  background: #05349c;
+  background: #1e4b74;
   border: 0.5px solid #dbeafe;
   border-radius: 14px;
   border-left: 4px solid #35507c;
@@ -159,7 +165,7 @@
   gap: 12px;
 }
 .opt {
-  background: #05349c;
+  background: #1e4b74;
   border: 1.5px solid #e2e8f0;
   border-radius: 14px;
   padding: 16px 18px;
@@ -189,14 +195,12 @@
   width: 34px;
   height: 34px;
   border-radius: 8px;
-  background: #f1f5f9;
-  border: 1px solid #e2e8f0;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 19px;
+  font-size: 20px;
   font-weight: 500;
-  color: #475569;
+  color: #2b8fe7;
   flex-shrink: 0;
   transition: all 0.18s;
 }
@@ -216,9 +220,9 @@
   color: #b91c1c;
 }
 .opt-text-home {
-  font-size: var(--font-xl);
+  font-size: 21px;
   color: #fff;
-  line-height: 1.5;
+  /* line-height: 1.5; */
   flex: 1;
 }
 .opt-correct .opt-text-home {
@@ -259,7 +263,7 @@
 }
 
 .qz-stats {
-  background: #222546;
+  background: #1e4b74;
   border: 0.5px solid #dbeafe;
   border-radius: 14px;
   padding: 16px 24px;
@@ -302,7 +306,7 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  background: #222546;
+  background: #1e4b74;
   border: 0.5px solid #dbeafe;
   border-radius: 14px;
   padding: 14px 18px;
@@ -369,7 +373,7 @@
   gap: 14px;
 }
 .qz-sidebar-card {
-  background: #222546;
+  background: #1e4b74;
   border: 0.5px solid #dbeafe;
   border-radius: 14px;
   padding: 1.1rem;
@@ -508,7 +512,7 @@
   }
 }
 .qz-root {
-  background: #222546!important;
+  background: #337dbe!important;
 }
 @media (max-width: 640px) {
   .qz-timer {
@@ -637,6 +641,80 @@
 
   .qz-stat-label {
     font-size: 11px;
+  }
+}
+
+.qz-root:fullscreen {
+  display: block;
+  padding: 20px clamp(14px, 4vw, 48px);
+  background: #eef3fb !important;
+}
+
+.qz-root:fullscreen .qz-main {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.qz-root:fullscreen .qz-topbar {
+  justify-content: flex-end;
+  padding: 0 0 12px;
+  background: transparent;
+  border: 0;
+}
+
+.qz-root:fullscreen .qz-logo,
+.qz-root:fullscreen .qz-marks-badge,
+.qz-root:fullscreen .qz-timer,
+.qz-root:fullscreen .qz-badges,
+.qz-root:fullscreen .qz-explain,
+.qz-root:fullscreen .qz-stats,
+.qz-root:fullscreen .qz-progress-wrap,
+.qz-root:fullscreen .qz-sidebar {
+  display: none;
+}
+
+.qz-root:fullscreen .qz-topright {
+  position: fixed;
+  top: 14px;
+  right: 18px;
+  z-index: 10;
+}
+
+.qz-root:fullscreen .qz-fullscreen-button {
+  width: 40px;
+  height: 40px;
+}
+
+.qz-root:fullscreen .qz-footer {
+  justify-content: flex-end;
+}
+
+.qz-root:fullscreen .qz-actions {
+  justify-content: flex-end;
+}
+
+.qz-root:fullscreen .qz-actions .qz-btn:nth-child(2) {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .qz-root:fullscreen {
+    padding: 16px 12px;
+  }
+
+  .qz-root:fullscreen .qz-topbar {
+    min-height: 34px;
+  }
+
+  .qz-root:fullscreen .qz-footer {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .qz-root:fullscreen .qz-actions {
+    width: 100%;
+    justify-content: space-between;
   }
 }
 

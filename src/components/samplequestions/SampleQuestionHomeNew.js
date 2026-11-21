@@ -2,6 +2,9 @@
 import { useState, useEffect, useMemo, useRef } from "react";
 import "./QuizPage.css";
 import Image from "next/image";
+import { useFullscreen } from "@/components/sharables/useFullscreen";
+import { FullscreenToggleButton } from "@/components/sharables/FullscreenToggleButton";
+import "@/components/sharables/QuestionFullscreen.css";
 
 import { useSampleQuestionSections } from "@/services/PracticeQueris";
 
@@ -19,6 +22,7 @@ export default function QuizPageNew({ params }) {
   const [showAccountPrompt, setShowAccountPrompt] = useState(false);
   const [hasShownAccountPrompt, setHasShownAccountPrompt] = useState(false);
   const accountDialogRef = useRef(null);
+  const { fullscreenRef, isFullscreen, toggleFullscreen } = useFullscreen();
   const attendanceStorageKey = `sample_questions_attended_${params.id}`;
   const {
     data: data,
@@ -196,12 +200,17 @@ export default function QuizPageNew({ params }) {
   };
 
   return (
-    <div className="qz-root">
+    <div ref={fullscreenRef} className="qz-root question-fullscreen-shell">
       <div className="qz-main">
         <div className="qz-topbar">
           <div className="qz-logo">⚡ ELECTRIC SINE · GATE EE 2025</div>
           <div className="qz-topright">
-            <div className="qz-marks-badge">Mock Test · 10 Marks</div>
+            <FullscreenToggleButton
+              isFullscreen={isFullscreen}
+              onClick={toggleFullscreen}
+              className="qz-fullscreen-button"
+            />
+            <div className="qz-marks-badge">Mock Test </div>
             <div className={`qz-timer ${secs < 120 ? "qz-timer--danger" : ""}`}>
               <span className="qz-timer-dot" />
               {mm}:{ss}

@@ -8,6 +8,9 @@ import { Button, FormControlLabel, IconButton, Radio, RadioGroup, Typography } f
 import { QuestionButtonFooter } from '../exam/QuestionButtonFooter';
 import StyledGreyButton from '@/styles/ButtonStyles';
 import { useRouter } from 'next/navigation';
+import { useFullscreen } from '../sharables/useFullscreen';
+import { FullscreenToggleButton } from '../sharables/FullscreenToggleButton';
+import '../sharables/QuestionFullscreen.css';
 export const PracticeSection = ({ currentQuestion, currentIndex, handleAnswerChange, rightAnswer,
     handlePrevQuestion, handleNextQuestion, selectedAnswer, disableNext, lastIndex, sample
 }) => {
@@ -15,6 +18,7 @@ export const PracticeSection = ({ currentQuestion, currentIndex, handleAnswerCha
     // console.log("selectedAnswer", selectedAnswer);
     const [selectedOption, setSelectedOption] = useState('');
     const router = useRouter();
+    const { fullscreenRef, isFullscreen, toggleFullscreen } = useFullscreen();
 
     const [answer, setAnswer] = useState("")
     useEffect(() => {
@@ -41,13 +45,21 @@ export const PracticeSection = ({ currentQuestion, currentIndex, handleAnswerCha
         return "ims-practice-option--default";
     };
     return (
-        <div>
-            <Grid
-                item
-                className={["fullwidth min_height", "ims-src-components-demoPractice-PracticeSection-js-0001"].filter(Boolean).join(" ")}
-                size={{ xs: 12, md: 12, lg: 12, sm: 12 }}
-
-            >
+        <div
+            ref={fullscreenRef}
+            className="question-fullscreen-shell practice-section-fullscreen"
+        >
+            <FullscreenToggleButton
+                isFullscreen={isFullscreen}
+                onClick={toggleFullscreen}
+                className="practice-fullscreen-button"
+            />
+            <div className="question-fullscreen-content">
+                <Grid
+                    item
+                    className={["fullwidth min_height", "ims-src-components-demoPractice-PracticeSection-js-0001"].filter(Boolean).join(" ")}
+                    size={{ xs: 12, md: 12, lg: 12, sm: 12 }}
+                >
                 <Grid contaniner className="center min_height " >
 
                     {/* {sample && <Grid item size={{ xs: 12, md: 12, lg: 12, sm: 12 }} sx={{ mb: 0, mt: 1 }}>
@@ -192,7 +204,8 @@ export const PracticeSection = ({ currentQuestion, currentIndex, handleAnswerCha
                     </Grid>
 
                 </Grid>
-            </Grid>
+                </Grid>
+            </div>
         </div >
     )
 }

@@ -1,0 +1,86 @@
+.question-fullscreen-shell {
+  position: relative;
+  transition: background-color 180ms ease, padding 180ms ease, opacity 180ms ease;
+}
+
+.question-fullscreen-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+  color: #1e3a8a;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.question-fullscreen-control:hover {
+  background: #eff6ff;
+}
+
+.question-fullscreen-shell:fullscreen {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100vw;
+  height: 100vh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 64px clamp(16px, 4vw, 48px) 24px;
+  background: #fff;
+  color: #1e293b;
+}
+
+.question-fullscreen-shell:fullscreen .question-fullscreen-control {
+  position: fixed;
+  top: 14px;
+  right: 18px;
+  z-index: 10;
+}
+
+.practice-main-fullscreen:fullscreen,
+.practice-section-fullscreen:fullscreen,
+.demo-practice-fullscreen:fullscreen {
+  background: #204d77;
+  color: #fff;
+}
+
+.question-fullscreen-content {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.practice-fullscreen-button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+}
+
+.practice-section-fullscreen:fullscreen .question-fullscreen-content,
+.demo-practice-fullscreen:fullscreen .question-fullscreen-content {
+  max-width: 1120px;
+}
+
+@media (max-width: 640px) {
+  .question-fullscreen-shell:fullscreen {
+    padding: 60px 14px 18px;
+  }
+
+  .question-fullscreen-shell:fullscreen .question-fullscreen-control {
+    top: 10px;
+    right: 12px;
+  }
+
+  .demo-practice-fullscreen:fullscreen
+    .ims-src-components-demoPractice-DemoPracticeMain-js-0002
+    > .MuiGrid-item {
+    flex-basis: 100%;
+    max-width: 100%;
+  }
+}
