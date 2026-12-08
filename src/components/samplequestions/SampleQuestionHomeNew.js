@@ -10,7 +10,7 @@ import { useSampleQuestionSections } from "@/services/PracticeQueris";
 
 const KEYS = ["A", "B", "C", "D"];
 const TOTAL_SECS = 30 * 60;
-const MAX_GUEST_QUESTIONS = 5;
+const MAX_GUEST_QUESTIONS = 20;
 
 export default function QuizPageNew({ params }) {
   const [current, setCurrent] = useState(0);
@@ -407,7 +407,6 @@ export default function QuizPageNew({ params }) {
               <span>{MAX_GUEST_QUESTIONS}</span>
               <span className="sample-account-icon-check">✓</span>
             </div>
-            <p className="sample-account-eyebrow">Free questions completed</p>
             <h2 id="sample-account-title">
               Log in to continue the exam
             </h2>
